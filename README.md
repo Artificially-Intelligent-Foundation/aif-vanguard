@@ -10,7 +10,7 @@ A small prompt classifier that scores text against six policy categories and ret
 |---|---|
 | Parameters | 149.6M |
 | Size | 598 MB fp32, 299 MB bf16 |
-| Max input | 256 tokens |
+| Max input | 256 tokens per window; longer text is split into overlapping windows and scored by max |
 | Output | 6 independent scores, 0 to 1 |
 | Decision | block when any enabled category scores at or above its threshold |
 | Throughput (Apple M5) | 154.8 docs/s at 64 tokens, 77.3 at 128, 34.1 at 256 (GPU); 27.2 at 128 (CPU) |
