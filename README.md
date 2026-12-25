@@ -4,6 +4,8 @@
 
 A small prompt classifier that scores text against six policy categories and returns a block or allow decision for each one. Every category has its own toggle and threshold.
 
+[aif.fuzzing.uk](https://aif.fuzzing.uk)
+
 ## Specification
 
 | Specification | Value |
