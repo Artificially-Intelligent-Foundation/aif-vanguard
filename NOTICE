@@ -1,0 +1,9 @@
+AIF Vanguard
+Copyright (c) 2026 Artificially Intelligent Foundation
+
+Built on ModernBERT-base (answerdotai/ModernBERT-base), Copyright (c) Answer.AI and LightOn,
+licensed under the Apache License, Version 2.0. The base model's license and notices remain in
+effect for the base model and its derivatives.
+
+Source-available under the Zenith Source-Available No-Claude License (MITNC-derived, v1.0).
+See LICENSE.
