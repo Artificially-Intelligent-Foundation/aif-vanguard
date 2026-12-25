@@ -6,7 +6,7 @@ A small prompt classifier that scores text against six policy categories and ret
 
 ## Specification
 
-| | |
+| Specification | Value |
 |---|---|
 | Parameters | 149.6M |
 | Size | 598 MB fp32, 299 MB bf16 |
