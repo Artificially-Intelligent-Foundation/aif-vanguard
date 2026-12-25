@@ -1,17 +1,3 @@
----
-license: other
-license_name: LicenseRef-Zenith-MITNC-Strict-1.0
-license_link: LICENSE
-pipeline_tag: text-classification
-language:
-- en
-tags:
-- safety
-- guardrail
-- policy-classifier
-- content-moderation
----
-
 ![AIF Vanguard](charts/model_card_banner.png)
 
 # AIF Vanguard
