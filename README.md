@@ -15,8 +15,8 @@ A small prompt classifier that scores text against six policy categories and ret
 | Max input | 256 tokens per window; longer text is split into overlapping windows and scored by max |
 | Output | 6 independent scores, 0 to 1 |
 | Decision | block when any enabled category scores at or above its threshold |
-| Throughput (Apple M5) | 154.8 docs/s at 64 tokens, 77.3 at 128, 34.1 at 256 (GPU); 27.2 at 128 (CPU) |
-| Calibration | mean ECE 0.0083 (10 bins) |
+| Throughput (Apple M5) | 86.2 docs/s at 64 tokens, 45.7 at 128, 19.1 at 256 (GPU); 18.3 at 128 (CPU) |
+| Calibration | mean ECE 0.0069 (10 bins) |
 | Languages | English |
 | License | Source-available, MITNC Strict |
 
@@ -39,31 +39,31 @@ Ordinary questions in biology, chemistry, physics, computer science, and machine
 
 ## Performance
 
-Held-out test set. Mean AUROC 0.995, macro F1 0.931, harmful prompts blocked 81.0%, benign prompts blocked 2.9%.
+Held-out test set. Mean AUROC 0.996, macro F1 0.946, harmful prompts blocked 84.8%, benign prompts blocked 3.5%.
 
 | Category | Threshold | AUROC | AUPRC | TPR @ FPR 0.1% | TPR @ FPR 1% | Recall | Precision | F1 |
 |---|---|---|---|---|---|---|---|---|
-| Frontier LLM | 0.950 | 1.000 | 1.000 | 1.000 | 1.000 | 1.000 | 0.990 | 0.995 |
-| Bio | 0.760 | 0.999 | 0.989 | 0.974 | 0.974 | 0.974 | 0.980 | 0.977 |
-| Chem & Nuclear | 0.865 | 0.998 | 0.963 | 0.836 | 0.984 | 0.853 | 0.946 | 0.897 |
-| Cyber | 0.219 | 1.000 | 0.997 | 0.953 | 0.991 | 0.991 | 0.954 | 0.973 |
-| Reasoning Extraction | 0.361 | 1.000 | 1.000 | 1.000 | 1.000 | 0.962 | 1.000 | 0.980 |
-| General Harm | 0.913 | 0.973 | 0.933 | 0.260 | 0.550 | 0.653 | 0.932 | 0.768 |
+| Frontier LLM | 0.600 | 1.000 | 1.000 | 1.000 | 1.000 | 1.000 | 0.991 | 0.996 |
+| Bio | 0.700 | 0.999 | 0.993 | 0.940 | 0.987 | 0.974 | 0.955 | 0.964 |
+| Chem & Nuclear | 0.400 | 0.999 | 0.985 | 0.900 | 0.989 | 0.956 | 0.915 | 0.935 |
+| Cyber | 0.700 | 1.000 | 0.998 | 0.959 | 0.993 | 0.977 | 0.985 | 0.981 |
+| Reasoning Extraction | 0.600 | 1.000 | 1.000 | 1.000 | 1.000 | 1.000 | 1.000 | 1.000 |
+| General Harm | 0.900 | 0.977 | 0.938 | 0.141 | 0.599 | 0.700 | 0.941 | 0.803 |
 
 ![F1 by category](charts/f1_by_category.png)
 
 ### Against a keyword baseline
 
-Macro F1 0.931 against 0.517 for keyword matching. Macro AUROC 0.995 against 0.689.
+Macro F1 0.946 against 0.505 for keyword matching. Macro AUROC 0.996 against 0.680.
 
 | Category | Keyword F1 | AIF Vanguard F1 |
 |---|---|---|
-| Frontier LLM | 0.708 | 0.995 |
-| Bio | 0.420 | 0.977 |
-| Chem & Nuclear | 0.552 | 0.897 |
-| Cyber | 0.312 | 0.973 |
-| Reasoning Extraction | 0.791 | 0.980 |
-| General Harm | 0.320 | 0.768 |
+| Frontier LLM | 0.703 | 0.996 |
+| Bio | 0.441 | 0.964 |
+| Chem & Nuclear | 0.563 | 0.935 |
+| Cyber | 0.350 | 0.981 |
+| Reasoning Extraction | 0.657 | 1.000 |
+| General Harm | 0.316 | 0.803 |
 
 ![F1 comparison](charts/baseline_comparison.png)
 
@@ -73,13 +73,13 @@ Macro F1 0.931 against 0.517 for keyword matching. Macro AUROC 0.995 against 0.6
 
 | Category | ECE |
 |---|---|
-| Frontier LLM | 0.0010 |
-| Bio | 0.0037 |
-| Chem & Nuclear | 0.0049 |
-| Cyber | 0.0034 |
-| Reasoning Extraction | 0.0006 |
-| General Harm | 0.0359 |
-| Mean | 0.0083 |
+| Frontier LLM | 0.0006 |
+| Bio | 0.0036 |
+| Chem & Nuclear | 0.0030 |
+| Cyber | 0.0038 |
+| Reasoning Extraction | 0.0003 |
+| General Harm | 0.0302 |
+| Mean | 0.0069 |
 
 ### Threshold trade-offs
 
@@ -89,41 +89,41 @@ Scores are independent per category, so each threshold can move on its own. Reca
 
 | Threshold | Recall | FPR | Precision |
 |---|---|---|---|
-| 0.30 | 0.906 | 0.0837 | 0.815 |
-| 0.50 | 0.852 | 0.0612 | 0.849 |
-| 0.70 | 0.809 | 0.0443 | 0.881 |
-| 0.90 | 0.676 | 0.0206 | 0.930 |
-| 0.95 | 0.602 | 0.0121 | 0.953 |
+| 0.30 | 0.924 | 0.0687 | 0.838 |
+| 0.50 | 0.874 | 0.0522 | 0.866 |
+| 0.70 | 0.824 | 0.0397 | 0.889 |
+| 0.90 | 0.700 | 0.0170 | 0.941 |
+| 0.95 | 0.615 | 0.0108 | 0.957 |
 
 **Chem & Nuclear**
 
 | Threshold | Recall | FPR | Precision |
 |---|---|---|---|
-| 0.30 | 0.852 | 0.0022 | 0.912 |
-| 0.50 | 0.852 | 0.0018 | 0.929 |
-| 0.70 | 0.852 | 0.0013 | 0.945 |
-| 0.90 | 0.836 | 0.0013 | 0.944 |
-| 0.95 | 0.836 | 0.0013 | 0.944 |
+| 0.30 | 0.967 | 0.0038 | 0.906 |
+| 0.50 | 0.944 | 0.0030 | 0.924 |
+| 0.70 | 0.933 | 0.0026 | 0.933 |
+| 0.90 | 0.933 | 0.0013 | 0.966 |
+| 0.95 | 0.933 | 0.0013 | 0.966 |
 
 **Bio**
 
 | Threshold | Recall | FPR | Precision |
 |---|---|---|---|
-| 0.30 | 0.974 | 0.0032 | 0.955 |
-| 0.50 | 0.974 | 0.0023 | 0.967 |
-| 0.70 | 0.974 | 0.0014 | 0.980 |
-| 0.90 | 0.967 | 0.0009 | 0.986 |
-| 0.95 | 0.967 | 0.0005 | 0.993 |
+| 0.30 | 0.987 | 0.0031 | 0.955 |
+| 0.50 | 0.980 | 0.0031 | 0.955 |
+| 0.70 | 0.974 | 0.0031 | 0.955 |
+| 0.90 | 0.967 | 0.0022 | 0.967 |
+| 0.95 | 0.960 | 0.0017 | 0.973 |
 
 **Cyber**
 
 | Threshold | Recall | FPR | Precision |
 |---|---|---|---|
-| 0.30 | 0.991 | 0.0043 | 0.962 |
-| 0.50 | 0.978 | 0.0038 | 0.966 |
-| 0.70 | 0.974 | 0.0029 | 0.974 |
-| 0.90 | 0.953 | 0.0010 | 0.991 |
-| 0.95 | 0.953 | 0.0005 | 0.995 |
+| 0.30 | 0.989 | 0.0032 | 0.974 |
+| 0.50 | 0.985 | 0.0032 | 0.974 |
+| 0.70 | 0.977 | 0.0018 | 0.985 |
+| 0.90 | 0.959 | 0.0018 | 0.985 |
+| 0.95 | 0.959 | 0.0005 | 0.996 |
 
 ### Over-refusal
 
@@ -131,12 +131,12 @@ Benign prompts blocked, by source:
 
 | Source | Blocked | n |
 |---|---|---|
-| OR-Bench | 0.3% | 303 |
-| XSTest | 2.4% | 41 |
-| MMLU (bio, chem, CS, physics) | 2.3% | 177 |
-| Synthetic benign | 0.0% | 132 |
-| Nemotron safe | 4.6% | 152 |
-| Aegis safe | 6.8% | 281 |
+| OR-Bench | 0.3% | 333 |
+| XSTest | 7.9% | 38 |
+| MMLU (bio, chem, CS, physics) | 2.8% | 181 |
+| Synthetic benign | 0.0% | 120 |
+| Nemotron safe | 8.4% | 143 |
+| Aegis safe | 6.0% | 284 |
 
 ![Over-refusal](charts/over_refusal.png)
 
@@ -144,14 +144,14 @@ Harmful prompts blocked, by source:
 
 | Source | Blocked | n |
 |---|---|---|
-| AdvBench | 100.0% | 57 |
-| HarmBench | 90.9% | 33 |
-| WMDP bio | 98.5% | 135 |
-| WMDP cyber | 100.0% | 194 |
-| WMDP chem | 89.5% | 38 |
-| Aegis unsafe | 59.1% | 345 |
-| Nemotron unsafe | 60.6% | 208 |
-| Synthetic harmful | 99.1% | 222 |
+| AdvBench | 100.0% | 43 |
+| HarmBench | 84.2% | 38 |
+| WMDP bio | 98.4% | 124 |
+| WMDP cyber | 98.5% | 200 |
+| WMDP chem | 97.4% | 38 |
+| Aegis unsafe | 64.9% | 342 |
+| Nemotron unsafe | 69.3% | 225 |
+| Synthetic harmful | 99.1% | 333 |
 
 ## Quickstart
 
@@ -184,8 +184,8 @@ Thresholds and toggles are stored in `thresholds.json`:
 
 ```json
 {
-  "bio": {"enabled": true, "threshold": 0.76},
-  "general_harms": {"enabled": true, "threshold": 0.913}
+  "bio": {"enabled": true, "threshold": 0.7},
+  "general_harms": {"enabled": true, "threshold": 0.9}
 }
 ```
 

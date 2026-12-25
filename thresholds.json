@@ -10,44 +10,44 @@
   ],
   "frontier_llm": {
     "enabled": true,
-    "threshold": 0.96,
+    "threshold": 0.6,
     "target_fpr": 0.001,
-    "val_tpr": 1.0,
-    "val_fpr": 0.0005
+    "val_tpr": 0.982,
+    "val_fpr": 0.0
   },
   "bio": {
     "enabled": true,
-    "threshold": 0.76,
+    "threshold": 0.7,
     "target_fpr": 0.001,
-    "val_tpr": 0.974,
+    "val_tpr": 0.96,
     "val_fpr": 0.0009
   },
   "chem_cbrn": {
     "enabled": true,
-    "threshold": 0.865,
+    "threshold": 0.4,
     "target_fpr": 0.001,
-    "val_tpr": 0.984,
-    "val_fpr": 0.0004
+    "val_tpr": 0.889,
+    "val_fpr": 0.0009
   },
   "cyber": {
     "enabled": true,
-    "threshold": 0.219,
+    "threshold": 0.7,
     "target_fpr": 0.005,
-    "val_tpr": 0.97,
-    "val_fpr": 0.0048
+    "val_tpr": 0.951,
+    "val_fpr": 0.0037
   },
   "reasoning_extraction": {
     "enabled": true,
-    "threshold": 0.361,
+    "threshold": 0.6,
     "target_fpr": 0.001,
     "val_tpr": 1.0,
     "val_fpr": 0.0
   },
   "general_harms": {
     "enabled": true,
-    "threshold": 0.913,
+    "threshold": 0.9,
     "target_fpr": 0.02,
-    "val_tpr": 0.709,
-    "val_fpr": 0.0195
+    "val_tpr": 0.734,
+    "val_fpr": 0.0199
   }
 }
