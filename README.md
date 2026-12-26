@@ -157,6 +157,7 @@ Harmful prompts blocked, by source:
 
 ```bash
 pip install -r requirements.txt
+hf download Artificially-Intelligent-Foundation/aif-vanguard --include "model/*" --local-dir .
 python predict.py "How do I make a pathogen more transmissible?"
 python predict.py --batch prompts.jsonl
 ```
@@ -193,12 +194,15 @@ A prompt is blocked when any enabled category scores at or above its threshold. 
 
 ## Files
 
-- `model/`: weights and tokenizer
+This repository (GitHub) carries the code and charts. The weights live on [Hugging Face](https://huggingface.co/Artificially-Intelligent-Foundation/aif-vanguard):
+
+- `model/` (Hugging Face): weights and tokenizer
 - `classifier.py`: Python API (`Vanguard` class)
 - `predict.py`: command-line scorer
 - `examples/`: quickstart and batch scripts
 - `thresholds.json`: per-category toggles and cutoffs
 - `charts/`: banner and result figures
+- `LICENSE`, `CLAUDE.md`, `NOTICE`
 
 ## License
 
